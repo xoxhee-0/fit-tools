@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>핏툴 | 무료 계산기 14종 (만나이·연봉실수령액·대출이자·평수·디데이·건강)</title>
+<title>핏툴 | 무료 계산기 15종 (만나이·연봉실수령액·대출이자·평수·디데이·건강)</title>
 <meta name="description" content="검색 수요가 큰 만 나이, 연봉 실수령액, 대출이자, 평수↔㎡, 디데이 계산기와 TDEE, 1RM, 단백질, 체지방률, BMI, 물 섭취량, 운동 칼로리 소모량을 한 곳에서 무료로 계산하세요." />
 <meta name="keywords" content="만 나이 계산기, 연봉 실수령액 계산기, 대출이자 계산기, 평수 계산기, 제곱미터 계산기, 디데이 계산기, TDEE 계산기, 1RM 계산기, 단백질 섭취량 계산기, 체지방률 계산기, 표준체중 계산기, 물 섭취량 계산기, 칼로리 소모량 계산기" />
-<meta property="og:title" content="핏툴 | 무료 계산기 14종" />
+<meta property="og:title" content="핏툴 | 무료 계산기 15종" />
 <meta property="og:description" content="만나이·연봉실수령액·대출이자·평수·디데이와 건강 계산기를 1초 만에 계산하는 무료 도구" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://xoxhee-0.github.io/fit-tools/" />
 <meta property="og:site_name" content="핏툴" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="핏툴 | 무료 계산기 14종" />
+<meta name="twitter:title" content="핏툴 | 무료 계산기 15종" />
 <meta name="twitter:description" content="만나이·연봉실수령액·대출이자·평수·디데이와 건강 계산기를 1초 만에 계산하는 무료 도구" />
 <link rel="canonical" href="https://xoxhee-0.github.io/fit-tools/" />
 
@@ -22,7 +22,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "핏툴 — 무료 계산기 14종",
+  "name": "핏툴 — 무료 계산기 15종",
   "url": "https://xoxhee-0.github.io/fit-tools/",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Web",
@@ -159,7 +159,7 @@
 <body>
 <header>
   <h1><span>핏</span>툴</h1>
-  <p>네이버에 없는 생활·운동·다이어트 계산기 14종 · 100% 무료</p>
+  <p>네이버에 없는 생활·운동·다이어트 계산기 15종 · 100% 무료</p>
 </header>
 
 <div class="wrap">
@@ -176,6 +176,7 @@
     <button data-tab="incometax">🎬 종합소득세(프리랜서)</button>
     <button data-tab="loan">🏦 대출이자</button>
     <button data-tab="jeonse">🔑 전세대출 한도</button>
+    <button data-tab="retire">💼 퇴직금</button>
     <button data-tab="area">🏠 평수↔㎡</button>
     <button data-tab="dday">📅 디데이</button>
   </nav>
@@ -609,6 +610,40 @@
     </div>
   </section>
 
+  <!-- 10-3. 퇴직금 -->
+  <section class="panel" id="retire">
+    <div class="card">
+      <h2>퇴직금 계산기</h2>
+      <p class="hint">입사일·퇴사일과 최근 3개월 급여로 법정 퇴직금을 추정합니다. 실제 지급액은 상여·수당 안분과 통상임금 비교에 따라 달라질 수 있습니다.</p>
+      <div class="row">
+        <div><label>입사일</label><input id="ret_in" type="date"></div>
+        <div><label>퇴사일</label><input id="ret_out" type="date"></div>
+      </div>
+      <label>최근 3개월 급여 합계 (세전, 만원)</label><input id="ret_pay" type="number" inputmode="numeric" placeholder="900">
+      <p class="hint" style="margin:4px 0 0">※ 월 급여가 300만원이면 3개월 합계 900만원. 상여·연장수당 포함 총액 기준.</p>
+      <button class="calc" onclick="calcRetire()">퇴직금 계산하기</button>
+      <div class="result" id="ret_res">
+        <div><span class="big" id="ret_amt">0</span> <span class="unit">원 / 예상 퇴직금(세전)</span></div>
+        <table>
+          <tr><td>재직기간</td><td id="ret_period">-</td></tr>
+          <tr><td>1일 평균임금</td><td id="ret_daily">0원</td></tr>
+        </table>
+        <p id="ret_msg" style="margin:10px 0 0;color:#9aa0aa;font-size:.86rem"></p>
+      </div>
+      <div class="info">
+        <h3>퇴직금은 이렇게 계산돼요</h3>
+        <div class="note" style="margin:0 0 12px">퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</div>
+        <ul>
+          <li><b>1일 평균임금</b> = 퇴직 전 3개월간 받은 임금 총액 ÷ 그 3개월의 총일수(89~92일).</li>
+          <li><b>계속근로 1년 이상</b>이고 주 15시간 이상 근무해야 법정 퇴직금 대상입니다. 1년 미만은 대상이 아닙니다.</li>
+          <li>평균임금이 통상임금보다 적으면 <b>통상임금</b>을 평균임금으로 봅니다.</li>
+        </ul>
+        <h3>참고</h3>
+        <p>표시값은 세전 추정치입니다. 퇴직소득세가 별도 공제되며, 상여금·연차수당의 안분 방식에 따라 실제 금액이 달라질 수 있습니다. 정확한 금액은 회사나 고용노동부 퇴직금 계산기로 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 11. 평수 변환 -->
   <section class="panel" id="area">
     <div class="card">
@@ -983,6 +1018,29 @@
     j_self.textContent=won(Math.max(dep-limit,0)*10000);
     j_msg.textContent=msg;
     show('j_res');
+  }
+
+  // 10-3. 퇴직금
+  function calcRetire(){
+    const ins=ret_in.value, outs=ret_out.value, pay3=num(ret_pay.value)*10000;
+    if(!ins||!outs||!pay3){alert('입사일·퇴사일·최근 3개월 급여를 입력하세요');return;}
+    const din=new Date(ins), dout=new Date(outs);
+    const days=Math.round((dout-din)/86400000);
+    if(days<=0){alert('퇴사일이 입사일보다 뒤여야 합니다');return;}
+    const d3=new Date(dout); d3.setMonth(d3.getMonth()-3);
+    const days3=Math.round((dout-d3)/86400000) || 91;
+    const avgDaily=pay3/days3;
+    const retire=avgDaily*30*(days/365);
+    const yy=Math.floor(days/365), dd=days-yy*365;
+    ret_period.textContent=yy+'년 '+dd+'일 ('+days.toLocaleString()+'일)';
+    ret_daily.textContent=won(avgDaily);
+    ret_amt.textContent=won(retire).replace('원','');
+    if(days<365){
+      ret_msg.textContent='재직기간이 1년 미만이라 법정 퇴직금 대상이 아닙니다. 위 금액은 참고용 환산치입니다.';
+    }else{
+      ret_msg.textContent='세전 추정치입니다. 실제 지급 시 퇴직소득세가 별도로 공제되며, 상여·수당 안분에 따라 달라질 수 있습니다.';
+    }
+    show('ret_res');
   }
 
   // 11. 평수 ↔ 제곱미터
