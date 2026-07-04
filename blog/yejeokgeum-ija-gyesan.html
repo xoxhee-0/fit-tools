@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>예금·적금 이자 계산법 — 세후 실수령액과 '적금 함정'</title>
+<meta name="description" content="예금과 적금 이자는 어떻게 계산될까? 단리 공식, 이자소득세 15.4%를 뺀 세후 이자, 그리고 같은 금리인데 적금 이자가 예금의 절반인 이유까지 예시로 정리하고 바로 계산하는 법을 알려드립니다.">
+<meta name="keywords" content="예금 이자 계산, 적금 이자 계산, 예적금 계산기, 이자소득세, 세후 이자, 적금 실수령">
+<link rel="canonical" href="https://xoxhee-0.github.io/fit-tools/blog/yejeokgeum-ija-gyesan.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="예금·적금 이자 계산법 — 세후 실수령액과 '적금 함정'">
+<meta property="og:description" content="단리 공식, 세후 이자(15.4%), 같은 금리인데 적금 이자가 예금 절반인 이유.">
+<meta property="og:url" content="https://xoxhee-0.github.io/fit-tools/blog/yejeokgeum-ija-gyesan.html">
+<meta property="og:site_name" content="핏툴 블로그">
+<meta name="twitter:card" content="summary">
+
+<!-- 구글 애드센스 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3820496689759025" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "예금·적금 이자 계산법 — 세후 실수령액과 '적금 함정'",
+  "description": "예금·적금 이자 단리 공식과 세후 이자, 적금 이자가 예금보다 적은 이유.",
+  "author": {"@type": "Organization", "name": "핏툴"},
+  "publisher": {"@type": "Organization", "name": "핏툴"},
+  "datePublished": "2026-07-04",
+  "dateModified": "2026-07-04",
+  "mainEntityOfPage": "https://xoxhee-0.github.io/fit-tools/blog/yejeokgeum-ija-gyesan.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "핏툴", "item": "https://xoxhee-0.github.io/fit-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://xoxhee-0.github.io/fit-tools/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "예금·적금 이자 계산법"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "적금 금리가 예금보다 높은데 왜 이자가 적나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "적금은 매월 나눠 넣기 때문에 각 회차 납입금이 이자가 붙는 기간이 짧습니다. 첫 달 낸 돈만 만기까지 이자가 붙고, 마지막 달 낸 돈은 한 달치 이자만 붙어요. 그래서 같은 표면금리·같은 총액이어도 실제 이자는 예금의 절반 수준입니다."}},
+    {"@type": "Question", "name": "이자에 붙는 세금은 얼마인가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)가 이자에서 원천징수됩니다. 즉 세전 이자에서 15.4%를 뺀 금액이 실제로 받는 이자입니다."}}
+  ]
+}
+</script>
+
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e8eaed;--sub:#9aa0aa;--accent:#4da3ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+  nav.bc{font-size:.8rem;color:var(--sub);margin-bottom:14px}
+  nav.bc a{color:var(--accent);text-decoration:none}
+  h1{font-size:1.6rem;line-height:1.35;margin:0 0 10px}
+  .meta{color:var(--sub);font-size:.82rem;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:16px}
+  h2{font-size:1.2rem;margin:30px 0 10px;border-left:4px solid var(--accent);padding-left:10px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:20px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:.9rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#1d222b}
+  .cta{display:block;text-align:center;background:var(--accent);color:#06121f;font-weight:700;padding:15px;border-radius:12px;text-decoration:none;margin:24px 0}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;color:var(--sub);margin:0 0 16px}
+  .faq details{border-top:1px solid var(--line);padding:12px 0}
+  .faq summary{cursor:pointer;font-weight:600}
+  .faq p{color:var(--sub);font-size:.9rem;margin:8px 0 0}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:.8rem;text-align:center}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="bc"><a href="/fit-tools/">핏툴</a> › <a href="/fit-tools/blog/">블로그</a> › 예금·적금 이자 계산법</nav>
+
+  <h1>예금·적금 이자 계산법 — 세후 실수령액과 '적금 함정'</h1>
+  <div class="meta">2026년 7월 4일 · 금융/재테크</div>
+
+  <p>"연 3.5% 적금 들면 1년 뒤 얼마 받지?" 많은 분이 <b>납입 총액 × 금리</b>로 어림하지만, 실제 이자는 그보다 훨씬 적습니다. 이유는 두 가지 — <b>적금 이자 계산 방식</b>과 <b>세금</b>입니다. 이 글에서 예금·적금 이자를 정확히 계산하는 법을 정리합니다.</p>
+
+  <h2>예금 이자 — 가장 단순</h2>
+  <p>예금은 목돈을 한 번에 맡기고 만기에 원금+이자를 받습니다. 단리 기준 공식은 이렇습니다.</p>
+  <div class="note">예금 이자 = 예치금 × 연이율 × (개월 ÷ 12)</div>
+  <p>예를 들어 <b>1,000만원을 연 3.5%로 1년</b> 넣으면 이자는 35만원입니다. 여기서 세금을 빼야 실수령액이 됩니다(아래 참고).</p>
+
+  <h2>적금 이자 — 여기서 다들 착각한다</h2>
+  <p>적금은 매월 나눠 넣습니다. 그래서 <b>첫 달에 넣은 돈만 12개월치 이자</b>가 붙고, 마지막 달에 넣은 돈은 <b>1개월치 이자</b>만 붙습니다. 각 회차의 이자 기간이 다르기 때문에, 같은 금리·같은 총액이어도 <b>적금 이자는 예금의 절반 수준</b>이 됩니다.</p>
+  <div class="note">적금 이자 = 월납입액 × (연이율 ÷ 12) × [ n × (n+1) ÷ 2 ]  (n = 개월 수)</div>
+  <p><b>월 50만원씩 1년(총 600만원), 연 3.5%</b> 적금이면 세전 이자는 약 11.4만원입니다. 600만원 × 3.5% = 21만원이 아니라 그 절반가량인 거죠. "적금 금리가 예금보다 높은데 왜 이자가 비슷하냐"는 오해가 여기서 나옵니다.</p>
+
+  <h2>세금: 이자의 15.4%는 나라 몫</h2>
+  <p>이자에는 <b>이자소득세 15.4%</b>(소득세 14% + 지방소득세 1.4%)가 붙어 원천징수됩니다.</p>
+  <table>
+    <tr><th>구분</th><th>예금 1,000만·3.5%·1년</th><th>적금 월50만·3.5%·1년</th></tr>
+    <tr><td>세전 이자</td><td>350,000원</td><td>약 113,750원</td></tr>
+    <tr><td>이자소득세(15.4%)</td><td>−53,900원</td><td>약 −17,518원</td></tr>
+    <tr><td><b>세후 이자</b></td><td><b>약 296,100원</b></td><td><b>약 96,232원</b></td></tr>
+  </table>
+
+  <a class="cta" href="/fit-tools/#saving">▶ 내 예·적금 세후 이자 바로 계산하기</a>
+
+  <h2>이자를 늘리는 팁</h2>
+  <ul>
+    <li><b>목돈이면 예금, 매월 모으는 돈이면 적금</b>: 목돈을 적금처럼 넣으면 이자 기간이 짧아져 손해입니다.</li>
+    <li><b>우대금리 조건 확인</b>: 급여이체·카드실적 등 조건 충족 시 표면금리보다 높게 받습니다.</li>
+    <li><b>비과세·세금우대 상품</b>: 요건을 갖추면 15.4% 세금을 줄일 수 있는 상품도 있습니다.</li>
+  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>적금 600만원을 3.5%로 넣으면 이자가 21만원 아닌가요?</summary>
+      <p>아닙니다. 매월 나눠 넣어 이자 기간이 짧아지기 때문에 세전 약 11.4만원입니다. 정확한 금액은 <a href="/fit-tools/#saving">예·적금 이자 계산기</a>에서 [적금] 버튼으로 확인하세요.</p></details>
+    <details><summary>단리와 복리는 뭐가 다른가요?</summary>
+      <p>단리는 원금에만 이자가 붙고, 복리는 이자에 다시 이자가 붙습니다. 대부분의 정기예·적금은 단리(만기일시)이며, 이 계산기도 단리 기준입니다. 복리 상품은 만기 이자가 조금 더 큽니다.</p></details>
+    <details><summary>세금을 안 내는 방법도 있나요?</summary>
+      <p>비과세종합저축 등 요건을 충족하는 상품은 이자소득세가 면제되거나 낮아집니다. 가입 자격은 상품·연령·한도 조건이 있으니 은행에서 확인하세요.</p></details>
+  </div>
+
+  <a class="cta" href="/fit-tools/#saving">▶ 예·적금 이자 계산기 사용하기</a>
+
+  <footer>
+    <p>이 글은 일반 정보 제공용이며, 단리 기준 추정입니다. 실제 이자는 복리·우대금리·비과세 여부에 따라 달라집니다. 정확한 조건은 금융회사 상품설명서를 확인하세요.</p>
+    <p><a href="/fit-tools/blog/">← 블로그 목록</a> · <a href="/fit-tools/">핏툴 계산기</a> · <a href="/fit-tools/privacy.html">개인정보처리방침</a></p>
+  </footer>
+</div>
+</body>
+</html>
