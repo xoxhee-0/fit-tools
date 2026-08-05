@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xoxhee-0.github.io/fit-tools/sitemap.xml
+Sitemap: https://xoxhee-0.github.io/fit-tools/blog/sitemap.xml
