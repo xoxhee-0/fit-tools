@@ -125,3 +125,19 @@
     구글이 자력으로 발견 가능. Search Console은 가속·계측 도구.
   - 다음: ①인증 파일 배포되면 GSC 확인+사이트맵 제출 ②**네이버 서치어드바이저 등록**(한국어 키워드라
     네이버 유입이 더 클 수 있음) ③색인 여부를 몇 주 추적 — **이제 처음으로 측정 대상이 생김**
+- 2026-08-06 (이어서): ⛔ **apex Pages 배포 교착 — 인증만 미완, 색인 경로는 정상.**
+  - **좀비 run**: `xoxhee-0.github.io` run#5(`9e93ad8`)가 `queued`로 2시간+ 고착.
+    Pages 배포는 순차 처리라 뒤의 run#6(`20fb793`)·run#7(`c910e00`)이 각각 10분 타임아웃으로 실패.
+    (build 잡은 19초 성공 — **콘텐츠 문제가 전혀 아님**.) Pages 서비스 상태는 operational.
+  - **원인**: 내가 실패한 run에 `rerun_failed_jobs`를 건 것. API 취소는 계속 409
+    `Cannot cancel a workflow re-run that has not yet queued` 로 거부됨(GitHub 버그 상태).
+  - **해제 방법**: 웹 UI에서 run#5 `Cancel workflow` 클릭
+    → https://github.com/xoxhee-0/xoxhee-0.github.io/actions/runs/31097866789
+    안 되면 방치. GitHub이 결국 만료시킴. **교훈: Pages 실패 run에 rerun 걸지 말 것. 새 커밋으로 밀 것.**
+  - **배포 대기 중인 것**(main에 커밋 완료, 라이브 아님):
+    `google2515b53d7e94d8ca.html`(GSC 소유확인) / `index.html`의
+    `<meta name="naver-site-verification" content="a1c22b648b4c7c649f25586fd96d05519fece448">`
+    / `naver3aabbff81fb1371af1f934e8b070a091.html`(⚠️ 내부 형식은 추측 — **네이버는 "HTML 태그" 방식으로 확인할 것**)
+  - ✅ **라이브 정상**: `robots.txt`, `sitemap.xml`(인덱스), `fit-tools/sitemap.xml`(12 URL 전부 200).
+    **색인은 이 경로만으로 가능.** 소유확인은 계측·가속용이라 급하지 않음.
+  - 배포 풀린 뒤: ①네이버 HTML 태그로 소유확인 ②GSC 확인 ③양쪽에 `sitemap.xml` 제출
