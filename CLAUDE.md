@@ -107,6 +107,7 @@
   - 생산라인 관점: 계산기 방문자는 **자기 재무상황을 스스로 입력한 고의도 고객**. 즉 생산라인의
     "고객 입력" 단계가 이미 무료로 돌아가는 중 → 새 아이디어를 0에서 시작하는 것보다 이 깔때기 아래를
     잇는 것이 빠름. 근거: `mission-control/playbooks/ai-production-line.md`
-- 2026-12-26: **외부 Claude 스킬 설치** (`.claude/skills/`, 출처·커밋은 `SOURCES.md`). humanizer · skill-creator ·
+- 2026-12-26: **외부 Claude 스킬 = 계정 플러그인 `claude-skills-pack`** (저장소 복사본은 중복이라 삭제).
+  사용자는 스킬 이름을 모른다 → 평소 말로 부탁하면 Claude가 맞는 스킬을 골라 쓴다(허브 §2.8). humanizer · skill-creator ·
   grill-me · caveman · 마케팅 스킬 모음(seo-audit, copywriting, programmatic-seo 등).
   ⚠️ humanizer는 영어 글 기준 → 한글 블로그 글엔 참고용. 쿠팡 고지 문구는 어떤 스킬로도 수정·삭제 금지.
